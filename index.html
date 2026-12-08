@@ -3,60 +3,698 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#102c25">
+<meta name="theme-color" content="#0f2d25">
 <meta name="referrer" content="no-referrer">
 <title>🎄🎁 X-MAS SANTA EMR 🎁🎄</title>
 <style>
-:root{color-scheme:dark;--bg:#0b211c;--panel:#14352c;--line:#ffffff22;--gold:#e9c78b;--cream:#fff8e9;--muted:#bad0c6;--red:#a82d40;--green:#226349}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#254b3b 0,transparent 55%),linear-gradient(155deg,#102c25,#091a17 85%);color:var(--cream);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(circle,#fff 1px,transparent 1.8px),radial-gradient(circle,#fff 1px,transparent 1.8px);background-size:79px 87px,143px 137px;background-position:10px 20px,46px 61px;mask-image:linear-gradient(#000,transparent 85%)}main{position:relative;max-width:760px;margin:auto;padding:28px 18px 48px}.hero{text-align:center;padding:26px 8px 24px}.emblem{font-size:45px;line-height:1.2;filter:drop-shadow(0 6px 12px #0005)}.eyebrow{font-size:11px;letter-spacing:.23em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:16px 0 7px}h1{font-family:Georgia,serif;font-size:clamp(29px,6.1vw,48px);line-height:1.1;margin:0 0 13px;font-weight:600;letter-spacing:-.03em}h2{font-size:23px;margin:0 0 8px;line-height:1.25}h3{margin:0 0 6px;font-size:16px}p{margin:0 0 15px}.muted{color:var(--muted)}.small{font-size:13px}.ornament{display:flex;align-items:center;gap:12px;max-width:230px;margin:20px auto 0;color:var(--gold)}.ornament:before,.ornament:after{content:"";height:1px;background:linear-gradient(90deg,transparent,var(--gold));flex:1}.ornament:after{transform:rotate(180deg)}.card{background:linear-gradient(145deg,#193a30e8,#112c25f5);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 18px 48px #0003;margin:14px 0}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;border:1px solid var(--line);border-radius:14px;padding:5px;background:#0a201b;margin:0 0 16px}.tabs button{background:transparent;color:var(--muted);border:0;border-radius:10px;min-height:45px;font-size:14px}.tabs button[aria-selected="true"]{background:#2b5744;color:var(--cream)}button,input,textarea{font:inherit}button{cursor:pointer;border:1px solid transparent;border-radius:12px;padding:11px 15px;min-height:44px;font-weight:650;transition:background .18s,transform .18s;touch-action:manipulation}button:active{transform:scale(.98)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:disabled{opacity:.5;cursor:default;transform:none}.primary{background:var(--red);color:white;box-shadow:0 6px 16px #0003}.primary:hover{background:#bf3c4d}.secondary{background:#23513e;color:var(--cream);border-color:#ffffff20}.secondary:hover{background:#2c654d}.ghost{background:transparent;color:var(--muted);border-color:var(--line)}.ghost:hover{background:#ffffff0b}.wide{width:100%;margin-top:10px}.field{display:block;color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:16px 0 7px}input,textarea{width:100%;background:#0b241e;color:var(--cream);border:1px solid #ffffff30;border-radius:11px;padding:12px;min-height:46px;font-size:16px}textarea{resize:vertical;min-height:86px}.names{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:16px 0}.names li{display:flex;align-items:center;gap:9px;min-width:0;background:#ffffff06;padding:9px 10px;border:1px solid #ffffff0e;border-radius:10px;font-size:14px}.dot{display:grid;place-items:center;flex:0 0 25px;height:25px;border:1px solid #e9c78b45;background:#e9c78b14;color:var(--gold);font-size:10px;border-radius:50%;font-weight:700}.tag{display:inline-block;font-size:11px;letter-spacing:.07em;color:var(--gold);border:1px solid #e9c78b50;border-radius:20px;padding:4px 10px;margin-bottom:12px}.note{border-left:2px solid var(--gold);padding:4px 0 4px 12px;margin:18px 0;color:var(--muted);font-size:13px}.status{min-height:1.5em;color:var(--gold);font-size:13px;margin:8px 0 0;overflow-wrap:anywhere}.error{color:#ffb5b5}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.row .grow{flex:1}.invite{border-bottom:1px solid var(--line);padding:12px 0;display:flex;align-items:center;gap:10px}.invite:last-child{border:0}.invite .person{flex:1;min-width:100px;font-size:14px}.invite button{font-size:12px;padding:8px 10px;min-height:42px}.invite .sent{font-size:11px;color:#a8e7c2;display:block}.gift{text-align:center;padding:12px 0}.gift-icon{display:inline-grid;place-items:center;width:108px;height:108px;font-size:58px;background:radial-gradient(circle,#e9c78b24,#ffffff05);border:1px solid #e9c78b55;border-radius:50%;margin:12px 0 18px;animation:float 3s ease-in-out infinite}.recipient{font-family:Georgia,serif;font-size:clamp(28px,6vw,43px);line-height:1.18;color:var(--gold);margin:14px 0 20px;overflow-wrap:anywhere}.reveal{animation:appear .4s ease both}.footer{text-align:center;color:#a2b9ae;font-size:12px;padding:8px 0}.lock{display:inline-block;margin-right:5px}.progress{height:5px;background:#ffffff12;border-radius:5px;overflow:hidden;margin:12px 0}.progress span{display:block;background:var(--gold);height:100%;width:0;transition:width .2s}[hidden]{display:none!important}@keyframes float{50%{transform:translateY(-5px)}}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@media(max-width:480px){main{padding:16px 12px 32px}.card{padding:18px;border-radius:19px}.hero{padding-top:18px}.names{gap:5px}.names li{font-size:12px;padding:7px;gap:6px}.dot{flex-basis:21px;height:21px;font-size:9px}.invite{gap:6px}.invite .person{font-size:13px}.invite button{font-size:11px;padding:7px}.tabs button{font-size:13px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.event-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:510px;margin:22px auto 0}.event-details>div{border:1px solid #e9c78b45;background:#ffffff06;border-radius:14px;padding:12px 8px;display:grid;gap:3px;justify-items:center}.event-details span{font-size:23px}.event-details small{color:var(--muted);font-size:10px;letter-spacing:.07em;font-weight:650}.event-details strong{color:var(--gold);font-size:clamp(12px,3vw,16px);line-height:1.35}
+:root{
+  color-scheme:dark;
+  --bg-1:#081815;
+  --bg-2:#123328;
+  --panel:#17382fdd;
+  --panel-2:#21493ae6;
+  --line:#ffffff1f;
+  --gold:#f2d08e;
+  --cream:#fff8ea;
+  --muted:#c7d9d0;
+  --green:#2d6f55;
+  --green-2:#3f8b67;
+  --red:#af3148;
+  --red-2:#d14b64;
+  --shadow:0 16px 48px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  color:var(--cream);
+  font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(70,127,100,.35), transparent 40%),
+    linear-gradient(160deg,var(--bg-2),var(--bg-1) 82%);
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 10% 15%, rgba(255,255,255,.2) 0 1px, transparent 2px),
+    radial-gradient(circle at 70% 18%, rgba(255,255,255,.15) 0 1px, transparent 2px),
+    radial-gradient(circle at 35% 65%, rgba(255,255,255,.12) 0 1px, transparent 2px),
+    radial-gradient(circle at 85% 76%, rgba(255,255,255,.16) 0 1px, transparent 2px);
+  background-size: 220px 220px, 260px 260px, 300px 300px, 340px 340px;
+  opacity:.45;
+  animation:twinkleSky 12s linear infinite;
+}
+main{position:relative;z-index:2;max-width:780px;margin:0 auto;padding:22px 16px 56px}
+button,input,textarea{font:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button,input,textarea{outline:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+
+.garland{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:4px auto 20px;
+  padding:6px 14px 10px;
+  max-width:720px;
+  position:relative;
+}
+.garland::before{
+  content:"";
+  position:absolute;
+  left:5%; right:5%; top:0;
+  height:28px;
+  border-bottom:3px solid rgba(255,255,255,.18);
+  border-radius:0 0 999px 999px;
+}
+.bulb{
+  position:relative;
+  width:18px;height:18px;
+  border-radius:50%;
+  margin-top:18px;
+  box-shadow:0 0 10px currentColor,0 0 24px currentColor;
+  animation:blink 1.7s infinite ease-in-out;
+}
+.bulb::before{content:"";position:absolute;top:-7px;left:5px;width:8px;height:8px;border-radius:3px 3px 0 0;background:#355448}
+.bulb:nth-child(5n+1){color:#ffd166;background:#ffd166;animation-delay:.1s}
+.bulb:nth-child(5n+2){color:#ff6f91;background:#ff6f91;animation-delay:.45s}
+.bulb:nth-child(5n+3){color:#8ef6ff;background:#8ef6ff;animation-delay:.9s}
+.bulb:nth-child(5n+4){color:#a7ff83;background:#a7ff83;animation-delay:.2s}
+.bulb:nth-child(5n+5){color:#ff9f68;background:#ff9f68;animation-delay:.7s}
+
+.hero{
+  position:relative;
+  text-align:center;
+  padding:26px 16px 22px;
+  margin-bottom:14px;
+  border:1px solid var(--line);
+  border-radius:28px;
+  background:linear-gradient(160deg, rgba(27,66,53,.9), rgba(16,39,33,.95));
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.hero::before,
+.hero::after{
+  content:"";
+  position:absolute;
+  width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle, rgba(255,255,255,.12), transparent 65%);
+  pointer-events:none;
+}
+.hero::before{top:-90px;left:-70px;animation:floatBlob 9s ease-in-out infinite}
+.hero::after{right:-90px;bottom:-110px;animation:floatBlob 11s ease-in-out infinite reverse}
+.hero-top{position:relative;z-index:1}
+.emblem{font-size:52px;line-height:1;display:inline-block;animation:wobble 4.4s ease-in-out infinite;filter:drop-shadow(0 10px 12px rgba(0,0,0,.22))}
+.eyebrow{margin:14px 0 8px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:800}
+h1{
+  margin:0;
+  font-size:clamp(32px,6vw,54px);
+  line-height:1.08;
+  letter-spacing:-.04em;
+  font-family:Georgia,serif;
+  text-shadow:0 4px 20px rgba(0,0,0,.18);
+  animation:titleGlow 4s ease-in-out infinite;
+}
+.subtitle{margin:12px auto 0;color:var(--muted);max-width:540px}
+.sparkle-row{display:flex;justify-content:center;align-items:center;gap:12px;margin:18px 0 0;color:var(--gold)}
+.sparkle-row span{animation:twinkle 2.1s ease-in-out infinite}
+.sparkle-row span:nth-child(2){animation-delay:.4s}.sparkle-row span:nth-child(3){animation-delay:.8s}
+.hero-details{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+  margin:22px auto 4px;max-width:720px;
+}
+.detail{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:18px;
+  padding:14px 12px;
+  backdrop-filter:blur(4px);
+  animation:cardFloat 7s ease-in-out infinite;
+}
+.detail:nth-child(2){animation-delay:.5s}
+.detail:nth-child(3){animation-delay:1s}
+.detail .icon{font-size:22px;display:block;margin-bottom:4px}
+.detail small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.detail strong{display:block;font-size:15px;line-height:1.3}
+
+.tabs{
+  display:grid;grid-template-columns:1fr 1fr;gap:6px;
+  padding:6px;border-radius:16px;border:1px solid var(--line);
+  background:#0d241e;margin-bottom:16px;box-shadow:var(--shadow)
+}
+.tabs button{
+  min-height:48px;border:0;border-radius:12px;background:transparent;color:var(--muted);font-weight:700;
+  transition:transform .2s ease, background .2s ease, color .2s ease;
+}
+.tabs button[aria-selected="true"]{background:linear-gradient(135deg,#295847,#204437);color:var(--cream);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+.tabs button:hover{transform:translateY(-1px)}
+
+.card{
+  position:relative;
+  overflow:hidden;
+  border-radius:26px;
+  border:1px solid var(--line);
+  background:linear-gradient(155deg,var(--panel),rgba(12,31,26,.96));
+  box-shadow:var(--shadow);
+  padding:24px;
+  margin-bottom:14px;
+}
+.card::before{
+  content:"";
+  position:absolute;inset:-120% auto auto -40%;width:60%;height:260%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);
+  transform:rotate(18deg);
+  animation:shine 9s linear infinite;
+  pointer-events:none;
+}
+.tag{
+  display:inline-block;
+  margin-bottom:12px;
+  padding:5px 12px;
+  border-radius:999px;
+  border:1px solid rgba(242,208,142,.45);
+  background:rgba(242,208,142,.08);
+  color:var(--gold);
+  font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+}
+h2{font-size:24px;line-height:1.2;margin:0 0 10px}
+p{margin:0 0 14px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.field{display:block;margin:16px 0 7px;color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+input,textarea{
+  width:100%;min-height:48px;padding:12px 14px;
+  border-radius:14px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(7,22,18,.78);color:var(--cream);
+}
+textarea{resize:vertical;min-height:92px}
+button{
+  position:relative;
+  overflow:hidden;
+  border:1px solid transparent;border-radius:14px;
+  padding:12px 16px;min-height:46px;font-weight:800;
+  transition:transform .18s ease, filter .18s ease, background .18s ease;
+}
+button:hover{transform:translateY(-1px);filter:brightness(1.04)}
+button:active{transform:scale(.985)}
+button::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(105deg,transparent 25%,rgba(255,255,255,.18) 50%,transparent 75%);
+  transform:translateX(-120%);
+  animation:buttonSweep 5.4s linear infinite;
+  pointer-events:none;
+}
+.primary{background:linear-gradient(135deg,var(--red),var(--red-2));color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.24)}
+.secondary{background:linear-gradient(135deg,var(--green),var(--green-2));color:#fff;border-color:rgba(255,255,255,.08)}
+.ghost{background:rgba(255,255,255,.05);color:var(--cream);border-color:rgba(255,255,255,.14)}
+.wide{width:100%;margin-top:10px}
+.note{
+  margin:18px 0 4px;padding:0 0 0 12px;border-left:2px solid var(--gold);color:var(--muted);font-size:13px
+}
+.status{min-height:1.5em;margin-top:8px;color:var(--gold);font-size:13px;overflow-wrap:anywhere}
+.error{color:#ffc7cd}
+.names{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.names li{
+  display:flex;align-items:center;gap:10px;min-width:0;
+  padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.05);
+  animation:softPulse 6s ease-in-out infinite;
+}
+.names li:nth-child(odd){animation-delay:.5s}
+.dot{
+  flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;
+  background:rgba(242,208,142,.16);border:1px solid rgba(242,208,142,.35);color:var(--gold);
+  font-size:10px;font-weight:800;
+}
+.progress{height:6px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin:14px 0 10px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#f2d08e,#fff1c5,#f2d08e);background-size:200% 100%;animation:progressGlow 2.4s linear infinite}
+.invite{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.invite:last-child{border-bottom:0}
+.invite .person{flex:1;min-width:100px;font-size:14px}
+.invite .sent{display:block;font-size:11px;color:#b5efc5;margin-top:3px}
+.invite button{font-size:12px;min-height:42px;padding:8px 10px}
+
+.gift{text-align:center;padding:10px 0}
+.gift-icon{
+  position:relative;
+  display:inline-grid;place-items:center;
+  width:118px;height:118px;margin:10px 0 18px;border-radius:50%;
+  background:radial-gradient(circle, rgba(242,208,142,.25), rgba(255,255,255,.04));
+  border:1px solid rgba(242,208,142,.48);
+  font-size:60px;
+  box-shadow:0 0 24px rgba(242,208,142,.16), inset 0 0 0 1px rgba(255,255,255,.04);
+  animation:floatGift 3.2s ease-in-out infinite;
+}
+.gift-icon::after{
+  content:"✨";
+  position:absolute;right:-6px;top:6px;font-size:24px;color:var(--gold);animation:twinkle 1.8s ease-in-out infinite
+}
+.recipient{
+  margin:12px 0 18px;
+  font-family:Georgia,serif;
+  font-size:clamp(28px,6vw,44px);
+  line-height:1.15;color:var(--gold);
+  text-wrap:balance;
+  animation:appear .35s ease both;
+}
+.secret-extra{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:14px auto 4px;
+}
+.secret-extra .mini{padding:12px;border-radius:16px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04)}
+.secret-extra .mini small{display:block;color:var(--gold);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+
+.snowfield,.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.snowflake{
+  position:absolute;top:-20px;color:#fff;opacity:.8;user-select:none;
+  text-shadow:0 0 10px rgba(255,255,255,.35);
+  animation-name:fall, sway;
+  animation-timing-function:linear,ease-in-out;
+  animation-iteration-count:infinite,infinite;
+}
+.confetti-piece{position:absolute;top:-20px;border-radius:4px;animation:confettiFall linear forwards}
+
+.footer-note{text-align:center;color:#b6c8c0;font-size:12px;padding-top:6px}
+
+@keyframes blink{0%,100%{opacity:.45;transform:translateY(0) scale(.92)}50%{opacity:1;transform:translateY(-1px) scale(1.03)}}
+@keyframes twinkleSky{0%{transform:translateY(0)}50%{transform:translateY(8px)}100%{transform:translateY(0)}}
+@keyframes floatBlob{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,16px)}}
+@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+@keyframes titleGlow{0%,100%{text-shadow:0 4px 20px rgba(0,0,0,.2),0 0 0 rgba(242,208,142,0)}50%{text-shadow:0 4px 20px rgba(0,0,0,.2),0 0 22px rgba(242,208,142,.16)}}
+@keyframes twinkle{0%,100%{transform:scale(.85);opacity:.55}50%{transform:scale(1.15);opacity:1}}
+@keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes shine{0%{transform:translateX(-160%) rotate(18deg)}100%{transform:translateX(280%) rotate(18deg)}}
+@keyframes buttonSweep{0%,18%{transform:translateX(-130%)}30%,100%{transform:translateX(130%)}}
+@keyframes softPulse{0%,100%{background:rgba(255,255,255,.05)}50%{background:rgba(255,255,255,.075)}}
+@keyframes progressGlow{0%{background-position:0 0}100%{background-position:200% 0}}
+@keyframes floatGift{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes fall{to{transform:translateY(110vh)}}
+@keyframes sway{0%,100%{margin-left:-8px}50%{margin-left:8px}}
+@keyframes confettiFall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+@media (max-width:640px){
+  main{padding:16px 12px 42px}
+  .hero{padding:22px 14px 18px}
+  .hero-details{grid-template-columns:1fr;max-width:420px}
+  .detail{padding:12px 10px}
+  .card{padding:20px}
+  .names{grid-template-columns:1fr}
+  .secret-extra{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
+<div class="snowfield" id="snowfield" aria-hidden="true"></div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
 <main>
-<header class="hero"><div class="emblem" aria-hidden="true">🎄🎁</div><div class="eyebrow">A magia de oferecer</div><h1>X-MAS SANTA EMR</h1><p class="muted">Um presente. Um segredo. Uma surpresa de Natal.</p><div class="event-details" aria-label="Informações do amigo secreto"><div><span aria-hidden="true">📅</span><small>TROCA DE PRESENTES</small><strong>10 DE DEZEMBRO DE 2026</strong></div><div><span aria-hidden="true">🎁</span><small>VALOR DA PRENDA</small><strong>10 €</strong></div></div><div class="ornament" aria-hidden="true">✦</div></header>
-<div id="tabs" class="tabs" role="tablist" aria-label="Modo de acesso"><button id="tab-organizer" role="tab" aria-selected="false" aria-controls="organizer">Organizar sorteio</button><button id="tab-player" role="tab" aria-selected="true" aria-controls="player">O meu amigo secreto</button></div>
-<section id="organizer" class="card" role="tabpanel" aria-labelledby="tab-organizer" hidden>
-<div id="setup"><span class="tag">11 PARTICIPANTES</span><h2>O nosso amigo secreto</h2><p class="muted small">Cada pessoa oferece um presente a outra. Todos recebem um presente e ninguém fica consigo próprio.</p><ul id="names" class="names"></ul>
-<label class="field" for="site">Endereço público do HTML (opcional)</label><input id="site" type="url" placeholder="https://…/xmas-santa-emr.html" autocomplete="off" spellcheck="false"><p class="muted small" style="margin-top:7px">Se publicares o ficheiro online, coloca aqui o endereço para criar links individuais. Sem endereço, serão criados códigos para usar neste HTML.</p>
-<div class="note">O sorteio não mostra os pares ao organizador. Os convites são privados: quem tiver um convite pode abrir o respetivo resultado. Partilha cada convite apenas com o destinatário.</div><button id="draw" class="primary wide">🎁 Realizar sorteio</button><p id="draw-status" class="status" role="status" aria-live="polite"></p></div>
-<div id="distribution" hidden><span class="tag">SORTEIO CONCLUÍDO</span><h2>Convites individuais</h2><p class="muted small">Copia ou partilha cada convite em privado. A indicação «Preparado» só confirma uma ação neste ecrã, não a entrega da mensagem.</p><div class="progress"><span id="progress"></span></div><p id="count" class="small muted"></p><div id="invites"></div><p id="invite-status" class="status" role="status" aria-live="polite"></p><div class="note">Não feches nem recarregues esta página antes de distribuir todos os convites: por privacidade, o sorteio não é guardado neste dispositivo. Não faças um segundo sorteio depois de partilhar convites.</div><button id="reset" class="ghost wide">Anular e criar novo sorteio</button></div>
-</section>
-<section id="player" class="card" role="tabpanel" aria-labelledby="tab-player"><div id="entry"><span class="tag">ACESSO INDIVIDUAL</span><h2>Descobre a tua surpresa</h2><p class="muted small">Abre o link que recebeste ou cola aqui o teu código pessoal. Não precisas de escolher um nome nem criar uma conta.</p><label class="field" for="code">O teu convite privado</label><textarea id="code" placeholder="Cola aqui o teu código ou link" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea><button id="open" class="primary wide">Abrir o meu convite</button><p id="player-status" class="status" role="status" aria-live="polite"></p></div>
-<div id="sealed" class="gift" hidden><span class="tag">CONVITE PRIVADO</span><div class="gift-icon" aria-hidden="true">🎁</div><h2 id="hello"></h2><p class="muted">O teu amigo secreto está dentro deste presente. Garante que ninguém está a olhar para o teu ecrã.</p><button id="reveal" class="primary wide">✨ Revelar o meu amigo secreto</button></div>
-<div id="result" class="gift" hidden><span class="tag">SHHH… É SEGREDO!</span><div class="gift-icon" aria-hidden="true">🎅</div><p class="muted">O teu amigo secreto é</p><div id="recipient" class="recipient" aria-live="polite"></div><p>Prepara uma prenda de 10 € e guarda este segredo até à troca de presentes, no dia 10 de dezembro de 2026!</p><button id="hide" class="secondary wide">🔒 Ocultar o resultado</button></div></section>
-<footer id="page-footer" class="footer"><span class="lock">🔒</span> Sem contas, anúncios ou serviços externos. <br>Boas festas, equipa EMR! ✦ 2026</footer>
+  <div class="garland" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
+
+  <header class="hero">
+    <div class="hero-top">
+      <div class="emblem" aria-hidden="true">🎄🎁</div>
+      <div class="eyebrow">A magia do Natal</div>
+      <h1>X-MAS SANTA EMR</h1>
+      <p class="subtitle">Um presente. Um segredo. Uma surpresa de Natal.</p>
+      <div class="sparkle-row" aria-hidden="true"><span>✦</span><span>❄️</span><span>✦</span></div>
+    </div>
+    <div class="hero-details" aria-label="Informações do evento">
+      <div class="detail">
+        <span class="icon" aria-hidden="true">📅</span>
+        <small>Troca de presentes</small>
+        <strong>10 de dezembro de 2026</strong>
+      </div>
+      <div class="detail">
+        <span class="icon" aria-hidden="true">🎁</span>
+        <small>Valor da prenda</small>
+        <strong>10 €</strong>
+      </div>
+      <div class="detail">
+        <span class="icon" aria-hidden="true">🔒</span>
+        <small>Privacidade</small>
+        <strong>Convites individuais e secretos</strong>
+      </div>
+    </div>
+  </header>
+
+  <div id="tabs" class="tabs" role="tablist" aria-label="Modo de acesso">
+    <button id="tab-organizer" role="tab" aria-selected="false" aria-controls="organizer">Organizar sorteio</button>
+    <button id="tab-player" role="tab" aria-selected="true" aria-controls="player">O meu amigo secreto</button>
+  </div>
+
+  <section id="organizer" class="card" role="tabpanel" aria-labelledby="tab-organizer" hidden>
+    <div id="setup">
+      <span class="tag">11 participantes</span>
+      <h2>Preparar o sorteio</h2>
+      <p class="muted small">Cada participante oferece uma prenda e recebe uma diferente. O sorteio impede auto-atribuições e cria convites privados.</p>
+      <ul id="names" class="names"></ul>
+
+      <label class="field" for="site">Endereço público do HTML (opcional)</label>
+      <input id="site" type="url" placeholder="https://…/xmas-santa-emr.html" autocomplete="off" spellcheck="false">
+      <p class="muted small" style="margin-top:7px">Se o HTML estiver online, os convites podem ser enviados por link individual. Se não estiver, cada pessoa recebe um código privado.</p>
+
+      <div class="note">O organizador não vê uma tabela com os pares do sorteio. Quem tiver um convite pode abrir o respetivo resultado; partilha-o apenas com a pessoa indicada.</div>
+      <button id="draw" class="primary wide">🎅 Realizar sorteio natalício</button>
+      <p id="draw-status" class="status" role="status" aria-live="polite"></p>
+    </div>
+
+    <div id="distribution" hidden>
+      <span class="tag">Convites gerados</span>
+      <h2>Distribuição privada</h2>
+      <p class="muted small">Copia ou partilha cada convite em privado. O estado «Preparado» indica apenas que o convite já foi tratado neste ecrã.</p>
+      <div class="progress"><span id="progress"></span></div>
+      <p id="count" class="small muted"></p>
+      <div id="invites"></div>
+      <p id="invite-status" class="status" role="status" aria-live="polite"></p>
+      <div class="note">Não feches ou recarregues a página antes de terminares a distribuição. O sorteio não fica guardado localmente.</div>
+      <button id="reset" class="ghost wide">🧹 Limpar e começar de novo</button>
+    </div>
+  </section>
+
+  <section id="player" class="card" role="tabpanel" aria-labelledby="tab-player">
+    <div id="entry">
+      <span class="tag">Acesso individual</span>
+      <h2>Descobre o teu amigo secreto</h2>
+      <p class="muted small">Abre o teu link privado ou cola aqui o código que recebeste. Não é preciso criar conta.</p>
+      <label class="field" for="code">O teu convite privado</label>
+      <textarea id="code" placeholder="Cola aqui o teu código ou link" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+      <button id="open" class="primary wide">✨ Abrir o meu convite</button>
+      <p id="player-status" class="status" role="status" aria-live="polite"></p>
+    </div>
+
+    <div id="sealed" class="gift" hidden>
+      <span class="tag">Convite secreto</span>
+      <div class="gift-icon" aria-hidden="true">🎁</div>
+      <h2 id="hello"></h2>
+      <p class="muted">O teu amigo secreto está escondido dentro deste presente. Garante que ninguém está a olhar para o ecrã.</p>
+      <div class="secret-extra">
+        <div class="mini"><small>Data</small><strong>10 de dezembro de 2026</strong></div>
+        <div class="mini"><small>Valor</small><strong>10 €</strong></div>
+      </div>
+      <button id="reveal" class="primary wide">🎄 Revelar o meu amigo secreto</button>
+    </div>
+
+    <div id="result" class="gift" hidden>
+      <span class="tag">Shhh... é segredo</span>
+      <div class="gift-icon" aria-hidden="true">🎅</div>
+      <p class="muted">O teu amigo secreto é</p>
+      <div id="recipient" class="recipient" aria-live="polite"></div>
+      <p>Prepara uma surpresa especial e guarda o segredo até ao momento da troca de prendas.</p>
+      <div class="secret-extra">
+        <div class="mini"><small>Troca de presentes</small><strong>10 de dezembro de 2026</strong></div>
+        <div class="mini"><small>Orçamento</small><strong>10 €</strong></div>
+      </div>
+      <button id="hide" class="secondary wide">🔒 Ocultar o resultado</button>
+    </div>
+  </section>
+
+  
 </main>
+
 <script>
 'use strict';
 const people=['Tiago Almeida','Anderson Macedo','Paulo Serrão','Ismael Santos','Stianeth João','Ligia Sequeira','Diamantina Almeida','Daniel Barros','Jonathan Cunha','Elisabete Raimundo','Carolina Patrão'];
-const $=id=>document.getElementById(id); const enc=new TextEncoder(),dec=new TextDecoder('utf-8',{fatal:true});
+const $=id=>document.getElementById(id);
+const enc=new TextEncoder(), dec=new TextDecoder('utf-8',{fatal:true});
 let invitations=[], current=null, prepared=new Set(), lockedInvite=false;
-const prefix='EMR2.';const aad=enc.encode('X-MAS SANTA EMR | 2026 | invitation v2');
+const prefix='EMR3.';
+const aad=enc.encode('X-MAS SANTA EMR | 2026 | invitation v3');
+
 function b64(arr){return btoa(String.fromCharCode(...arr)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
-function unb64(str){if(!/^[A-Za-z0-9_-]+$/.test(str))throw Error('Código inválido.');return Uint8Array.from(atob(str.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-str.length%4)%4)),c=>c.charCodeAt(0));}
-function randomInt(n){let a=new Uint32Array(1), limit=Math.floor(4294967296/n)*n;do{crypto.getRandomValues(a)}while(a[0]>=limit);return a[0]%n;}
-function drawNames(){let a;do{a=people.slice();for(let i=a.length-1;i>0;i--){let j=randomInt(i+1);[a[i],a[j]]=[a[j],a[i]]}}while(a.some((x,i)=>x===people[i]));return a;}
-function ensureCrypto(){if(!globalThis.crypto?.subtle)throw Error('Abre o HTML num navegador moderno através de HTTPS ou como ficheiro local compatível.');}
-async function makeToken(name,target){let key=crypto.getRandomValues(new Uint8Array(32));let iv=crypto.getRandomValues(new Uint8Array(12));let k=await crypto.subtle.importKey('raw',key,'AES-GCM',false,['encrypt']);let data=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:aad},k,enc.encode(JSON.stringify({name,target})));return prefix+[b64(key),b64(iv),b64(new Uint8Array(data))].join('.');}
-function extractToken(value){let t=value.trim();if(t.includes('#'))t=t.slice(t.indexOf('#')+1);if(t.startsWith('convite='))t=decodeURIComponent(t.slice(8));if(t.startsWith('EMR1.'))throw Error('Este convite pertence ao sorteio anterior. Solicita um novo convite.');if(t.length>2000||!t.startsWith(prefix))throw Error('Convite inválido. Cola o código completo que recebeste.');return t;}
-async function decryptToken(value){ensureCrypto();let t=extractToken(value);let [version,key,iv,data,...rest]=t.split('.');if(version!=='EMR2'||rest.length||!data)throw Error('Convite inválido.');let kb=unb64(key),ib=unb64(iv),db=unb64(data);if(kb.length!==32||ib.length!==12||db.length<16)throw Error('Convite inválido.');let k=await crypto.subtle.importKey('raw',kb,'AES-GCM',false,['decrypt']);let plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:ib,additionalData:aad},k,db);let obj=JSON.parse(dec.decode(plain));if(!people.includes(obj.name)||!people.includes(obj.target)||obj.name===obj.target)throw Error('Convite inválido.');return obj;}
-function status(id,msg='',error=false){let el=$(id);el.textContent=msg;el.classList.toggle('error',error);}
-function show(mode){if(lockedInvite&&mode==='organizer')return;let org=mode==='organizer';$('organizer').hidden=!org;$('player').hidden=org;$('tab-organizer').setAttribute('aria-selected',String(org));$('tab-player').setAttribute('aria-selected',String(!org));if(org&&current)hideResult();}
-function hideResult(){$('result').hidden=true;$('recipient').textContent='';if(current)$('sealed').hidden=false;}
-function closeInvite(){current=null;$('recipient').textContent='';$('hello').textContent='';$('result').hidden=true;$('sealed').hidden=true;$('entry').hidden=false;$('code').value='';status('player-status');if(location.hash){try{history.replaceState(null,'',location.href.split('#')[0])}catch{}}}
-async function loadInvite(value){status('player-status');$('open').disabled=true;try{let obj=await decryptToken(value);current=obj;$('page-footer').hidden=true;show('player');$('entry').hidden=true;$('result').hidden=true;$('sealed').hidden=false;$('hello').textContent='Olá, '+obj.name+'!';$('code').value='';}catch(e){current=null;status('player-status',e.message==='Este convite pertence ao sorteio anterior. Solicita um novo convite.'?e.message:'Não foi possível abrir o convite. Confirma o código e usa um navegador moderno.',true);}finally{$('open').disabled=false;}}
-function publicBase(){let v=$('site').value.trim();if(!v)return '';let u=new URL(v);if(u.protocol!=='https:'&&!(u.protocol==='http:'&&['localhost','127.0.0.1'].includes(u.hostname)))throw Error('Usa um endereço HTTPS válido para o ficheiro publicado.');u.hash='';return u.href;}
-function message(inv){return '🎄🎁 X-MAS SANTA EMR 🎁🎄\n\nOlá, '+inv.name+'! Este é o teu convite privado para o amigo secreto.\n\n'+(inv.url?'Abre o teu link individual:\n'+inv.url:'Abre o ficheiro xmas-santa-emr.html, escolhe “O meu amigo secreto” e cola este código:\n'+inv.token)+'\n\nNão partilhes o convite com mais ninguém. Boas festas! 🎅';}
-async function copyText(str){if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(str);return true}catch{}}let e=document.createElement('textarea');e.value=str;e.style.cssText='position:fixed;left:0;top:0;opacity:0;font-size:16px';document.body.appendChild(e);e.select();e.setSelectionRange(0,e.value.length);let ok=false;try{ok=document.execCommand('copy')}catch{}e.remove();if(!ok)window.prompt('Copia manualmente o convite:',str);return ok;}
-function mark(name){prepared.add(name);let n=prepared.size;$('progress').style.width=(n/people.length*100)+'%';$('count').textContent=n+' de '+people.length+' convites preparados';let entry=[...$('invites').children].find(x=>x.dataset.name===name);if(entry)entry.querySelector('.sent').textContent='✓ Preparado';}
-function renderInvites(){$('invites').replaceChildren();$('count').textContent='0 de '+people.length+' convites preparados';$('progress').style.width='0%';for(let inv of invitations){let row=document.createElement('div');row.className='invite';row.dataset.name=inv.name;let person=document.createElement('div');person.className='person';person.textContent=inv.name;let sent=document.createElement('span');sent.className='sent';person.append(sent);let copy=document.createElement('button');copy.className='secondary';copy.textContent='Copiar';copy.setAttribute('aria-label','Copiar convite de '+inv.name);copy.addEventListener('click',async()=>{let ok=await copyText(message(inv));if(ok)mark(inv.name);status('invite-status',ok?'Convite copiado. Envia-o apenas a '+inv.name+'.':'Copia o convite manualmente.');});let share=document.createElement('button');share.className='ghost';share.textContent='Partilhar';share.setAttribute('aria-label','Partilhar convite de '+inv.name);share.addEventListener('click',async()=>{let msg=message(inv);if(navigator.share){try{await navigator.share({text:msg});mark(inv.name);status('invite-status','Partilha iniciada para '+inv.name+'.');}catch(e){if(e.name!=='AbortError')status('invite-status','Não foi possível partilhar. Usa Copiar.',true);}}else{window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');mark(inv.name);status('invite-status','Escolhe apenas '+inv.name+' no WhatsApp.');}});row.append(person,copy,share);$('invites').append(row);}}
-$('tab-organizer').addEventListener('click',()=>show('organizer'));$('tab-player').addEventListener('click',()=>show('player'));
-$('draw').addEventListener('click',async()=>{if(invitations.length)return;$('draw').disabled=true;status('draw-status','A criar os convites individuais…');try{ensureCrypto();let base=publicBase();let targets=drawNames();invitations=await Promise.all(people.map(async(name,i)=>{let token=await makeToken(name,targets[i]);return {name,token,url:base?base+'#convite='+token:''};}));targets.fill('');prepared.clear();renderInvites();$('setup').hidden=true;$('distribution').hidden=false;status('draw-status');}catch(e){invitations=[];status('draw-status',e.message||'Não foi possível realizar o sorteio.',true);}finally{$('draw').disabled=false;}});
-$('reset').addEventListener('click',()=>{if(!confirm('Os convites anteriores continuam a funcionar. Queres mesmo anular este sorteio no ecrã e criar outro? Não o faças se já partilhaste convites.'))return;invitations=[];prepared.clear();$('invites').replaceChildren();$('setup').hidden=false;$('distribution').hidden=true;status('invite-status');});
-$('open').addEventListener('click',()=>loadInvite($('code').value));$('reveal').addEventListener('click',()=>{if(!current)return;$('sealed').hidden=true;$('recipient').textContent=current.target;$('result').hidden=false;$('result').classList.add('reveal');});$('hide').addEventListener('click',hideResult);document.addEventListener('visibilitychange',()=>{if(document.hidden&&current)hideResult();});
-for(let name of people){let li=document.createElement('li');let dot=document.createElement('span');dot.className='dot';dot.textContent=name.split(' ').map(x=>x[0]).slice(0,2).join('');li.append(dot,document.createTextNode(name));$('names').append(li);}
-if(location.protocol==='https:'||['localhost','127.0.0.1'].includes(location.hostname))$('site').value=location.href.split('#')[0];
-if(location.hash.startsWith('#convite=')){lockedInvite=true;$('tabs').hidden=true;$('page-footer').hidden=true;loadInvite(location.hash);}else{show('player');}
+function unb64(str){
+  if(!/^[A-Za-z0-9_-]+$/.test(str)) throw Error('Código inválido.');
+  return Uint8Array.from(atob(str.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-str.length%4)%4)), c=>c.charCodeAt(0));
+}
+function randomInt(n){let a=new Uint32Array(1), limit=Math.floor(4294967296/n)*n; do{crypto.getRandomValues(a)}while(a[0]>=limit); return a[0]%n;}
+function drawNames(){
+  let a;
+  do{
+    a=people.slice();
+    for(let i=a.length-1;i>0;i--){let j=randomInt(i+1); [a[i],a[j]]=[a[j],a[i]];}
+  }while(a.some((x,i)=>x===people[i]));
+  return a;
+}
+function ensureCrypto(){
+  if(!globalThis.crypto?.subtle) throw Error('Abre o HTML num navegador moderno através de HTTPS ou como ficheiro local compatível.');
+}
+async function makeToken(name,target){
+  let key=crypto.getRandomValues(new Uint8Array(32));
+  let iv=crypto.getRandomValues(new Uint8Array(12));
+  let k=await crypto.subtle.importKey('raw',key,'AES-GCM',false,['encrypt']);
+  let data=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:aad},k,enc.encode(JSON.stringify({name,target})));
+  return prefix+[b64(key),b64(iv),b64(new Uint8Array(data))].join('.');
+}
+function extractToken(value){
+  let t=value.trim();
+  if(t.includes('#')) t=t.slice(t.indexOf('#')+1);
+  if(t.startsWith('convite=')) t=decodeURIComponent(t.slice(8));
+  if(t.startsWith('EMR1.')) throw Error('Este convite pertence a um sorteio anterior. Solicita um novo convite.');
+  if(t.length>2000||!['EMR2.','EMR3.'].some(p=>t.startsWith(p))) throw Error('Convite inválido. Cola o código completo que recebeste.');
+  return t;
+}
+async function decryptToken(value){
+  ensureCrypto();
+  let t=extractToken(value);
+  let [version,key,iv,data,...rest]=t.split('.');
+  if(!['EMR2','EMR3'].includes(version)||rest.length||!data) throw Error('Convite inválido.');
+  let kb=unb64(key), ib=unb64(iv), db=unb64(data);
+  if(kb.length!==32||ib.length!==12||db.length<16) throw Error('Convite inválido.');
+  let k=await crypto.subtle.importKey('raw',kb,'AES-GCM',false,['decrypt']);
+  let inviteAad=version==='EMR2'?enc.encode('X-MAS SANTA EMR | 2026 | invitation v2'):aad;
+  let plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:ib,additionalData:inviteAad},k,db);
+  let obj=JSON.parse(dec.decode(plain));
+  if(!people.includes(obj.name)||!people.includes(obj.target)||obj.name===obj.target) throw Error('Convite inválido.');
+  return obj;
+}
+function status(id,msg='',error=false){let el=$(id); el.textContent=msg; el.classList.toggle('error',!!error);}
+function show(mode){
+  if(lockedInvite&&mode==='organizer') return;
+  let org=mode==='organizer';
+  $('organizer').hidden=!org;
+  $('player').hidden=org;
+  $('tab-organizer').setAttribute('aria-selected', String(org));
+  $('tab-player').setAttribute('aria-selected', String(!org));
+  if(org&&current) hideResult();
+}
+function hideResult(){
+  $('result').hidden=true;
+  $('recipient').textContent='';
+  if(current) $('sealed').hidden=false;
+}
+async function loadInvite(value){
+  status('player-status');
+  $('open').disabled=true;
+  try{
+    let obj=await decryptToken(value);
+    current=obj;
+    lockedInvite=true;
+    $('tabs').hidden=true;
+    show('player');
+    $('entry').hidden=true;
+    $('result').hidden=true;
+    $('sealed').hidden=false;
+    $('hello').textContent='Olá, '+obj.name+'!';
+    $('code').value='';
+  }catch(e){
+    current=null;
+    status('player-status', e?.message || 'Não foi possível abrir o convite. Confirma o código.', true);
+  }finally{$('open').disabled=false;}
+}
+function publicBase(){
+  let v=$('site').value.trim();
+  if(!v) return '';
+  let u=new URL(v);
+  if(u.protocol!=='https:' && !(u.protocol==='http:' && ['localhost','127.0.0.1'].includes(u.hostname))) throw Error('Usa um endereço HTTPS válido para o ficheiro publicado.');
+  u.hash='';
+  return u.href;
+}
+function message(inv){
+  return '🎄🎁 X-MAS SANTA EMR 🎁🎄\n\nOlá, '+inv.name+'! Este é o teu convite privado para o amigo secreto.\n\n📅 Troca de prendas: 10 de dezembro de 2026\n🎁 Valor da prenda: 10 €\n\n'+(inv.url?'Abre o teu link individual:\n'+inv.url:'Abre o ficheiro xmas-santa-emr.html, escolhe “O meu amigo secreto” e cola este código:\n'+inv.token)+'\n\nNão partilhes este convite com mais ninguém. Boas festas! 🎅';
+}
+async function copyText(str){
+  if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(str);return true}catch{}}
+  let e=document.createElement('textarea');
+  e.value=str;
+  e.style.cssText='position:fixed;left:0;top:0;opacity:0;font-size:16px';
+  document.body.appendChild(e);
+  e.select(); e.setSelectionRange(0,e.value.length);
+  let ok=false;
+  try{ok=document.execCommand('copy')}catch{}
+  e.remove();
+  if(!ok) window.prompt('Copia manualmente o convite:',str);
+  return ok;
+}
+function mark(name){
+  prepared.add(name);
+  let n=prepared.size;
+  $('progress').style.width=(n/people.length*100)+'%';
+  $('count').textContent=n+' de '+people.length+' convites preparados';
+  let entry=[...$('invites').children].find(x=>x.dataset.name===name);
+  if(entry){let sent=entry.querySelector('.sent'); if(sent) sent.textContent='✓ Preparado';}
+}
+function renderInvites(){
+  $('invites').replaceChildren();
+  $('count').textContent='0 de '+people.length+' convites preparados';
+  $('progress').style.width='0%';
+  for(const inv of invitations){
+    let row=document.createElement('div');
+    row.className='invite';
+    row.dataset.name=inv.name;
+
+    let person=document.createElement('div');
+    person.className='person';
+    person.textContent=inv.name;
+    let sent=document.createElement('span');
+    sent.className='sent';
+    person.append(sent);
+
+    let copy=document.createElement('button');
+    copy.className='secondary';
+    copy.textContent='Copiar';
+    copy.setAttribute('aria-label','Copiar convite de '+inv.name);
+    copy.addEventListener('click', async()=>{
+      let ok=await copyText(message(inv));
+      if(ok) mark(inv.name);
+      status('invite-status', ok ? 'Convite copiado. Envia-o apenas a '+inv.name+'.' : 'Copia o convite manualmente.');
+    });
+
+    let share=document.createElement('button');
+    share.className='ghost';
+    share.textContent='Partilhar';
+    share.setAttribute('aria-label','Partilhar convite de '+inv.name);
+    share.addEventListener('click', async()=>{
+      let msg=message(inv);
+      if(navigator.share){
+        try{await navigator.share({text:msg}); mark(inv.name); status('invite-status','Partilha iniciada para '+inv.name+'.');}
+        catch(e){ if(e.name!=='AbortError') status('invite-status','Não foi possível partilhar. Usa Copiar.',true); }
+      }else{
+        window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');
+        mark(inv.name);
+        status('invite-status','Escolhe apenas '+inv.name+' no WhatsApp.');
+      }
+    });
+
+    row.append(person,copy,share);
+    $('invites').append(row);
+  }
+}
+function populateNames(){
+  for(const name of people){
+    let li=document.createElement('li');
+    let dot=document.createElement('span');
+    dot.className='dot';
+    dot.textContent=name.split(' ').map(x=>x[0]).slice(0,2).join('');
+    li.append(dot,document.createTextNode(name));
+    $('names').append(li);
+  }
+}
+function createSnow(){
+  const field=$('snowfield');
+  const count=Math.min(34, Math.max(16, Math.floor(window.innerWidth/34)));
+  field.replaceChildren();
+  for(let i=0;i<count;i++){
+    let s=document.createElement('span');
+    s.className='snowflake';
+    s.textContent=Math.random()>.5?'❄':'•';
+    s.style.left=(Math.random()*100)+'vw';
+    s.style.fontSize=(10+Math.random()*16)+'px';
+    s.style.opacity=(.35+Math.random()*.55).toFixed(2);
+    s.style.animationDuration=(7+Math.random()*10)+'s,'+(2.8+Math.random()*3.4)+'s';
+    s.style.animationDelay=(-Math.random()*16)+'s,'+(-Math.random()*5)+'s';
+    field.append(s);
+  }
+}
+function burstConfetti(){
+  const holder=$('confetti');
+  holder.replaceChildren();
+  const colors=['#f2d08e','#ff6f91','#8ef6ff','#a7ff83','#ffffff','#ff9f68'];
+  for(let i=0;i<36;i++){
+    let c=document.createElement('span');
+    c.className='confetti-piece';
+    c.style.left=(6+Math.random()*88)+'vw';
+    c.style.width=(6+Math.random()*7)+'px';
+    c.style.height=(10+Math.random()*12)+'px';
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.opacity=String(.8+Math.random()*.2);
+    c.style.transform='translateY(-10px) rotate('+(Math.random()*360)+'deg)';
+    c.style.animationDuration=(3.8+Math.random()*2.4)+'s';
+    holder.append(c);
+  }
+  setTimeout(()=>holder.replaceChildren(), 6500);
+}
+
+$('tab-organizer').addEventListener('click',()=>show('organizer'));
+$('tab-player').addEventListener('click',()=>show('player'));
+$('draw').addEventListener('click', async()=>{
+  if(invitations.length) return;
+  $('draw').disabled=true;
+  status('draw-status','A criar os convites individuais…');
+  try{
+    ensureCrypto();
+    let base=publicBase();
+    let targets=drawNames();
+    invitations=await Promise.all(people.map(async(name,i)=>{
+      let token=await makeToken(name,targets[i]);
+      return {name,token,url:base?base+'#convite='+token:''};
+    }));
+    targets.fill('');
+    prepared.clear();
+    renderInvites();
+    $('setup').hidden=true;
+    $('distribution').hidden=false;
+    status('draw-status','');
+  }catch(e){
+    invitations=[];
+    status('draw-status', e?.message || 'Não foi possível realizar o sorteio.', true);
+  }finally{$('draw').disabled=false;}
+});
+$('reset').addEventListener('click',()=>{
+  if(!confirm('Queres limpar os convites deste ecrã e começar um novo sorteio? Os links anteriores continuam a funcionar. Não faças isto se já partilhaste convites.')) return;
+  invitations=[];
+  prepared.clear();
+  $('invites').replaceChildren();
+  $('distribution').hidden=true;
+  $('setup').hidden=false;
+  $('progress').style.width='0%';
+  $('count').textContent='';
+  status('invite-status','');
+  status('draw-status','');
+});
+$('open').addEventListener('click',()=>loadInvite($('code').value));
+$('reveal').addEventListener('click',()=>{
+  if(!current) return;
+  $('sealed').hidden=true;
+  $('recipient').textContent=current.target;
+  $('result').hidden=false;
+  burstConfetti();
+});
+$('hide').addEventListener('click', hideResult);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&current) hideResult();});
+window.addEventListener('resize', createSnow, {passive:true});
+
+populateNames();
+createSnow();
+if(location.protocol==='https:'||['localhost','127.0.0.1'].includes(location.hostname)) $('site').value=location.href.split('#')[0];
+if(location.hash.startsWith('#convite=')){
+  lockedInvite=true;
+  $('tabs').hidden=true;
+  loadInvite(location.hash);
+}else{
+  show('player');
+}
 </script>
 </body>
 </html>
