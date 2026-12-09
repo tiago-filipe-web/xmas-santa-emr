@@ -311,6 +311,23 @@ button::after{
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+.music-control{display:flex;justify-content:center;margin:0 auto 15px}
+.music-control button{min-height:44px;font-size:13px;border:1px solid #f2d08e55;background:#17382f;color:var(--gold);border-radius:999px}
+.music-control button[aria-pressed="true"]{background:#315c45;color:#fff4d5}
+.draw-stage{position:relative;text-align:center;padding:20px 10px 12px;border:1px solid #f2d08e48;background:radial-gradient(ellipse at 50% 30%,#3b5f4088,#112c25);border-radius:20px;margin-top:16px;overflow:hidden}
+.draw-stage .roulette-gift{font-size:48px;display:inline-block;animation:drawBounce .65s ease-in-out infinite}
+.draw-stage .roulette-label{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin:7px 0}
+.roulette-name{display:grid;place-items:center;min-height:67px;padding:8px;font-family:Georgia,serif;font-size:clamp(23px,5vw,36px);color:var(--cream);overflow-wrap:anywhere;border-block:1px solid #f2d08e45;background:#ffffff08}
+.draw-stage .progress{margin:15px 8px 8px}.draw-stage .progress span{transition:width .12s linear}
+.draw-stage .draw-caption{font-size:12px;color:var(--muted);margin:7px 0}
+.names li.draw-active{border-color:var(--gold);background:#f2d08e22;box-shadow:0 0 15px #f2d08e33;animation:none}
+.gift-icon.opening{animation:giftShake .35s ease-in-out infinite}
+.confetti{z-index:3}
+button:disabled{opacity:.55;cursor:default;transform:none}
+@keyframes drawBounce{50%{transform:translateY(-9px) rotate(9deg)}}
+@keyframes giftShake{0%,100%{transform:rotate(-8deg) scale(1.02)}50%{transform:rotate(8deg) scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.snowfield,.confetti{display:none!important}.draw-stage .roulette-gift,.gift-icon.opening{animation:none!important}}
 </style>
 </head>
 <body>
@@ -350,6 +367,7 @@ button::after{
     </div>
   </header>
 
+  <div class="music-control"><button id="music-toggle" type="button" aria-pressed="false" aria-label="Ligar ou desligar música de Natal">🎵 Ligar música de Natal</button></div>
   <div id="tabs" class="tabs" role="tablist" aria-label="Modo de acesso">
     <button id="tab-organizer" role="tab" aria-selected="false" aria-controls="organizer">Organizar sorteio</button>
     <button id="tab-player" role="tab" aria-selected="true" aria-controls="player">O meu amigo secreto</button>
@@ -368,6 +386,13 @@ button::after{
 
       <div class="note">O organizador não vê uma tabela com os pares do sorteio. Quem tiver um convite pode abrir o respetivo resultado; partilha-o apenas com a pessoa indicada.</div>
       <button id="draw" class="primary wide">🎅 Realizar sorteio natalício</button>
+      <div id="draw-stage" class="draw-stage" hidden>
+        <div class="roulette-gift" aria-hidden="true">🎁</div>
+        <div class="roulette-label">O Pai Natal está a preparar os convites…</div>
+        <div id="draw-name" class="roulette-name" aria-hidden="true"></div>
+        <div class="progress"><span id="draw-progress"></span></div>
+        <p class="draw-caption">Animação dos participantes · os pares permanecem escondidos</p>
+      </div>
       <p id="draw-status" class="status" role="status" aria-live="polite"></p>
     </div>
 
@@ -405,6 +430,11 @@ button::after{
         <div class="mini"><small>Valor</small><strong>10 €</strong></div>
       </div>
       <button id="reveal" class="primary wide">🎄 Revelar o meu amigo secreto</button>
+      <div id="reveal-stage" class="draw-stage" hidden>
+        <div class="roulette-label">A magia do Natal está a acontecer…</div>
+        <div id="reveal-name" class="roulette-name" aria-hidden="true"></div>
+        <p class="draw-caption" role="status">A abrir o teu presente…</p>
+      </div>
     </div>
 
     <div id="result" class="gift" hidden>
@@ -430,8 +460,8 @@ const people=['Tiago Almeida','Anderson Macedo','Paulo Serrão','Ismael Santos',
 const $=id=>document.getElementById(id);
 const enc=new TextEncoder(), dec=new TextDecoder('utf-8',{fatal:true});
 let invitations=[], current=null, prepared=new Set(), lockedInvite=false;
-const prefix='EMR3.';
-const aad=enc.encode('X-MAS SANTA EMR | 2026 | invitation v3');
+const prefix='EMR4.';
+const aad=enc.encode('X-MAS SANTA EMR | 2026 | invitation v4');
 
 function b64(arr){return btoa(String.fromCharCode(...arr)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function unb64(str){
@@ -461,20 +491,19 @@ function extractToken(value){
   let t=value.trim();
   if(t.includes('#')) t=t.slice(t.indexOf('#')+1);
   if(t.startsWith('convite=')) t=decodeURIComponent(t.slice(8));
-  if(t.startsWith('EMR1.')) throw Error('Este convite pertence a um sorteio anterior. Solicita um novo convite.');
-  if(t.length>2000||!['EMR2.','EMR3.'].some(p=>t.startsWith(p))) throw Error('Convite inválido. Cola o código completo que recebeste.');
+  if(/^EMR[123]\./.test(t)) throw Error('Este convite pertence a um sorteio anterior. Solicita um novo convite.');
+  if(t.length>2000||!t.startsWith(prefix)) throw Error('Convite inválido. Cola o código completo que recebeste.');
   return t;
 }
 async function decryptToken(value){
   ensureCrypto();
   let t=extractToken(value);
   let [version,key,iv,data,...rest]=t.split('.');
-  if(!['EMR2','EMR3'].includes(version)||rest.length||!data) throw Error('Convite inválido.');
+  if(version!=='EMR4'||rest.length||!data) throw Error('Convite inválido.');
   let kb=unb64(key), ib=unb64(iv), db=unb64(data);
   if(kb.length!==32||ib.length!==12||db.length<16) throw Error('Convite inválido.');
   let k=await crypto.subtle.importKey('raw',kb,'AES-GCM',false,['decrypt']);
-  let inviteAad=version==='EMR2'?enc.encode('X-MAS SANTA EMR | 2026 | invitation v2'):aad;
-  let plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:ib,additionalData:inviteAad},k,db);
+  let plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:ib,additionalData:aad},k,db);
   let obj=JSON.parse(dec.decode(plain));
   if(!people.includes(obj.name)||!people.includes(obj.target)||obj.name===obj.target) throw Error('Convite inválido.');
   return obj;
@@ -490,6 +519,10 @@ function show(mode){
   if(org&&current) hideResult();
 }
 function hideResult(){
+  revealRun++;
+  $('reveal-stage').hidden=true;
+  $('sealed').querySelector('.gift-icon').classList.remove('opening');
+  $('reveal').disabled=false;
   $('result').hidden=true;
   $('recipient').textContent='';
   if(current) $('sealed').hidden=false;
@@ -603,6 +636,7 @@ function populateNames(){
 }
 function createSnow(){
   const field=$('snowfield');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){field.replaceChildren();return;}
   const count=Math.min(34, Math.max(16, Math.floor(window.innerWidth/34)));
   field.replaceChildren();
   for(let i=0;i<count;i++){
@@ -618,6 +652,7 @@ function createSnow(){
   }
 }
 function burstConfetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const holder=$('confetti');
   holder.replaceChildren();
   const colors=['#f2d08e','#ff6f91','#8ef6ff','#a7ff83','#ffffff','#ff9f68'];
@@ -636,11 +671,25 @@ function burstConfetti(){
   setTimeout(()=>holder.replaceChildren(), 6500);
 }
 
+
+// Instrumental original em sintetizador: melodia tradicional Jingle Bells (1857, domínio público).
+const melody=[[64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,.5],[64,4],[65,1],[65,1],[65,1.5],[65,.5],[65,1],[64,1],[64,1],[64,.5],[64,.5],[64,1],[62,1],[62,1],[64,1],[62,2],[67,2],[64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,.5],[64,4],[65,1],[65,1],[65,1.5],[65,.5],[65,1],[64,1],[64,1],[64,.5],[64,.5],[67,1],[67,1],[65,1],[62,1],[60,4],[0,2]];
+let audio=null,musicGain=null,musicTimer=null,musicIndex=0,musicNext=0,musicWanted=true,musicOn=false,audioEpoch=0;
+function musicUi(){const b=$('music-toggle');b.setAttribute('aria-pressed',String(musicOn));b.textContent=musicOn?'🔊 Música de Natal · desligar':'🎵 Ligar música de Natal';}
+function bell(midi,t,duration){if(!midi||!audio||!musicGain)return;const hz=440*Math.pow(2,(midi-69)/12);for(const [ratio,amp,decay] of [[1,.13,.8],[2,.035,.43],[3,.013,.26]]){let o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=hz*ratio;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(amp,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(.09,Math.min(duration+.14,decay)));o.connect(g);g.connect(musicGain);o.start(t);o.stop(t+Math.max(.1,Math.min(duration+.16,decay+.02)));o.onended=()=>{o.disconnect();g.disconnect();};}}
+function scheduleMusic(){if(!musicOn||!audio||audio.state!=='running')return;while(musicNext<audio.currentTime+.18){let [note,beats]=melody[musicIndex];let length=beats*.28;bell(note,musicNext,length);musicNext+=length;musicIndex=(musicIndex+1)%melody.length;}}
+async function startMusic(){if(!musicWanted||document.hidden||musicOn)return;const epoch=++audioEpoch;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)throw Error('Áudio indisponível');if(!audio){audio=new A();musicGain=audio.createGain();musicGain.gain.value=.36;musicGain.connect(audio.destination);}await audio.resume();if(epoch!==audioEpoch||!musicWanted||document.hidden)return;musicOn=true;musicNext=audio.currentTime+.05;clearInterval(musicTimer);scheduleMusic();musicTimer=setInterval(scheduleMusic,80);musicUi();}catch{musicOn=false;musicUi();}}
+function stopMusic(){audioEpoch++;musicOn=false;clearInterval(musicTimer);musicTimer=null;if(audio&&audio.state==='running')audio.suspend().catch(()=>{});musicUi();}
+$('music-toggle').addEventListener('click',()=>{if(musicOn){musicWanted=false;stopMusic();}else{musicWanted=true;startMusic();}});
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+let revealRun=0;
+async function animateDraw(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;$('draw-stage').hidden=false;let items=[...$('names').children];for(let i=0;i<24;i++){let j=randomInt(people.length);$('draw-name').textContent=people[j];items.forEach((el,k)=>el.classList.toggle('draw-active',j===k));$('draw-progress').style.width=((i+1)/24*100)+'%';await delay(60+i*7);}items.forEach(el=>el.classList.remove('draw-active'));$('draw-name').textContent='11 convites prontos!';await delay(300);}
 $('tab-organizer').addEventListener('click',()=>show('organizer'));
 $('tab-player').addEventListener('click',()=>show('player'));
 $('draw').addEventListener('click', async()=>{
   if(invitations.length) return;
   $('draw').disabled=true;
+  startMusic();
   status('draw-status','A criar os convites individuais…');
   try{
     ensureCrypto();
@@ -652,14 +701,17 @@ $('draw').addEventListener('click', async()=>{
     }));
     targets.fill('');
     prepared.clear();
+    await animateDraw();
     renderInvites();
+    $('draw-stage').hidden=true;
     $('setup').hidden=true;
     $('distribution').hidden=false;
+    burstConfetti();
     status('draw-status','');
   }catch(e){
     invitations=[];
     status('draw-status', e?.message || 'Não foi possível realizar o sorteio.', true);
-  }finally{$('draw').disabled=false;}
+  }finally{$('draw').disabled=false;$('draw-stage').hidden=true;$('draw-progress').style.width='0%';[...$('names').children].forEach(el=>el.classList.remove('draw-active'));}
 });
 $('reset').addEventListener('click',()=>{
   if(!confirm('Queres limpar os convites deste ecrã e começar um novo sorteio? Os links anteriores continuam a funcionar. Não faças isto se já partilhaste convites.')) return;
@@ -673,16 +725,34 @@ $('reset').addEventListener('click',()=>{
   status('invite-status','');
   status('draw-status','');
 });
-$('open').addEventListener('click',()=>loadInvite($('code').value));
-$('reveal').addEventListener('click',()=>{
-  if(!current) return;
+$('open').addEventListener('click',()=>{startMusic();loadInvite($('code').value);});
+$('reveal').addEventListener('click',async()=>{
+  if(!current||$('reveal').disabled||document.hidden) return;
+  startMusic();
+  const run=++revealRun;
+  $('reveal').disabled=true;
+  const stillValid=()=>run===revealRun&&current&&!document.hidden;
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    $('reveal-stage').hidden=false;
+    $('sealed').querySelector('.gift-icon').classList.add('opening');
+    const names=people.filter(n=>n!==current.name);
+    for(let i=0;i<22;i++){
+      if(!stillValid())return;
+      $('reveal-name').textContent=names[randomInt(names.length)];
+      await delay(55+i*9);
+    }
+  }
+  if(!stillValid())return;
+  $('reveal-stage').hidden=true;
+  $('sealed').querySelector('.gift-icon').classList.remove('opening');
+  $('reveal').disabled=false;
   $('sealed').hidden=true;
   $('recipient').textContent=current.target;
   $('result').hidden=false;
   burstConfetti();
 });
 $('hide').addEventListener('click', hideResult);
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&current) hideResult();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(current)hideResult();stopMusic();}});
 window.addEventListener('resize', createSnow, {passive:true});
 
 populateNames();
