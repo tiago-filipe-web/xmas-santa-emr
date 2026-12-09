@@ -374,7 +374,7 @@ button:disabled{opacity:.55;cursor:default;transform:none}
 
   <section id="organizer" class="card" role="tabpanel" aria-labelledby="tab-organizer" hidden>
     <div id="setup">
-      <span class="tag">11 participantes</span>
+      <span class="tag" id="participant-count">12 participantes</span>
       <h2>Preparar o sorteio</h2>
       <p class="muted small">Cada participante oferece uma prenda e recebe uma diferente. O sorteio impede auto-atribuições e cria convites privados.</p>
       <ul id="names" class="names"></ul>
@@ -455,12 +455,12 @@ button:disabled{opacity:.55;cursor:default;transform:none}
 
 <script>
 'use strict';
-const people=['Tiago Almeida','Anderson Macedo','Paulo Serrão','Ismael Santos','Stianeth João','Ligia Sequeira','Diamantina Almeida','Daniel Barros','Jonathan Cunha','Elisabete Raimundo','Carolina Patrão'];
+const people=['Tiago Almeida','Anderson Macedo','Paulo Serrão','Ismael Santos','Stianeth João','Ligia Sequeira','Diamantina Almeida','Daniel Barros','Jonathan Cunha','Elisabete Raimundo','Carolina Patrão','Agostinho Pereira'];
 const $=id=>document.getElementById(id);
 const enc=new TextEncoder(), dec=new TextDecoder('utf-8',{fatal:true});
 let invitations=[], current=null, prepared=new Set(), lockedInvite=false;
-const prefix='EMR5.';
-const aad=enc.encode('X-MAS SANTA EMR | 2026 | invitation v5');
+const prefix='EMR6.';
+const aad=enc.encode('X-MAS SANTA EMR | 2026 | invitation v6');
 
 function b64(arr){return btoa(String.fromCharCode(...arr)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function unb64(str){
@@ -490,7 +490,7 @@ function extractToken(value){
   let t=value.trim();
   if(t.includes('#')) t=t.slice(t.indexOf('#')+1);
   if(t.startsWith('convite=')) t=decodeURIComponent(t.slice(8));
-  if(/^EMR[1234]\./.test(t)) throw Error('Este convite pertence a um sorteio anterior. Solicita um novo convite.');
+  if(/^EMR[12345]\./.test(t)) throw Error('Este convite pertence a um sorteio anterior. Solicita um novo convite.');
   if(t.length>2000||!t.startsWith(prefix)) throw Error('Convite inválido. Cola o código completo que recebeste.');
   return t;
 }
@@ -498,7 +498,7 @@ async function decryptToken(value){
   ensureCrypto();
   let t=extractToken(value);
   let [version,key,iv,data,...rest]=t.split('.');
-  if(version!=='EMR5'||rest.length||!data) throw Error('Convite inválido.');
+  if(version!=='EMR6'||rest.length||!data) throw Error('Convite inválido.');
   let kb=unb64(key), ib=unb64(iv), db=unb64(data);
   if(kb.length!==32||ib.length!==12||db.length<16) throw Error('Convite inválido.');
   let k=await crypto.subtle.importKey('raw',kb,'AES-GCM',false,['decrypt']);
@@ -700,7 +700,7 @@ document.addEventListener('keydown',startMusic,{capture:true});
 window.addEventListener('pageshow',startMusic);
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 let revealRun=0;
-async function animateDraw(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;$('draw-stage').hidden=false;let items=[...$('names').children];for(let i=0;i<24;i++){let j=randomInt(people.length);$('draw-name').textContent=people[j];items.forEach((el,k)=>el.classList.toggle('draw-active',j===k));$('draw-progress').style.width=((i+1)/24*100)+'%';await delay(60+i*7);}items.forEach(el=>el.classList.remove('draw-active'));$('draw-name').textContent='11 convites prontos!';await delay(300);}
+async function animateDraw(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;$('draw-stage').hidden=false;let items=[...$('names').children];for(let i=0;i<24;i++){let j=randomInt(people.length);$('draw-name').textContent=people[j];items.forEach((el,k)=>el.classList.toggle('draw-active',j===k));$('draw-progress').style.width=((i+1)/24*100)+'%';await delay(60+i*7);}items.forEach(el=>el.classList.remove('draw-active'));$('draw-name').textContent=people.length+' convites prontos!';await delay(300);}
 $('tab-organizer').addEventListener('click',()=>show('organizer'));
 $('tab-player').addEventListener('click',()=>show('player'));
 $('draw').addEventListener('click', async()=>{
@@ -773,6 +773,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(current
 window.addEventListener('resize', createSnow, {passive:true});
 
 populateNames();
+$('participant-count').textContent=people.length+' participantes';
 createSnow();
 startMusic();
 if(location.protocol==='https:'||['localhost','127.0.0.1'].includes(location.hostname)) $('site').value=location.href.split('#')[0];
