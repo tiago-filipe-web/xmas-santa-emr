@@ -373,17 +373,21 @@ button:disabled{opacity:.55;cursor:default;transform:none}
   </div>
 
   <section id="organizer" class="card" role="tabpanel" aria-labelledby="tab-organizer" hidden>
-    <div id="setup">
+    <div id="admin-access">
+      <span class="tag">Área reservada</span><h2>Organizar o amigo secreto</h2>
+      <p class="muted small">Introduz o código privado de organização para recuperar o sorteio ou realizá-lo pela primeira vez.</p>
+      <label class="field" for="admin-code">Código de organização</label>
+      <input id="admin-code" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Código privado">
+      <button id="admin-open" class="primary wide">🔒 Aceder ao sorteio</button>
+      <p id="admin-status" class="status" role="status" aria-live="polite"></p>
+    </div>
+    <div id="setup" hidden>
       <span class="tag" id="participant-count">12 participantes</span>
       <h2>Preparar o sorteio</h2>
       <p class="muted small">Cada participante oferece uma prenda e recebe uma diferente. O sorteio impede auto-atribuições e cria convites privados.</p>
       <ul id="names" class="names"></ul>
 
-      <label class="field" for="site">Endereço público do HTML (opcional)</label>
-      <input id="site" type="url" placeholder="https://…/xmas-santa-emr.html" autocomplete="off" spellcheck="false">
-      <p class="muted small" style="margin-top:7px">Se o HTML estiver online, os convites podem ser enviados por link individual. Se não estiver, cada pessoa recebe um código privado.</p>
-
-      <div class="note">O organizador não vê uma tabela com os pares do sorteio. Quem tiver um convite pode abrir o respetivo resultado; partilha-o apenas com a pessoa indicada.</div>
+      <div class="note">O sorteio é guardado numa base de dados protegida. Só podes realizá-lo uma vez; os mesmos convites ficam disponíveis com o código de organização. Partilha cada convite exclusivamente com o destinatário.</div>
       <button id="draw" class="primary wide">🎅 Realizar sorteio natalício</button>
       <div id="draw-stage" class="draw-stage" hidden>
         <div class="roulette-gift" aria-hidden="true">🎁</div>
@@ -403,8 +407,7 @@ button:disabled{opacity:.55;cursor:default;transform:none}
       <p id="count" class="small muted"></p>
       <div id="invites"></div>
       <p id="invite-status" class="status" role="status" aria-live="polite"></p>
-      <div class="note">Não feches ou recarregues a página antes de terminares a distribuição. O sorteio não fica guardado localmente.</div>
-      <button id="reset" class="ghost wide">🧹 Limpar e começar de novo</button>
+      <div class="note">✅ Sorteio guardado na base de dados. Podes fechar a página e recuperar estes mesmos convites com o código de organização. A indicação de convites preparados só se refere à sessão atual.</div>
     </div>
   </section>
 
@@ -457,55 +460,29 @@ button:disabled{opacity:.55;cursor:default;transform:none}
 'use strict';
 const people=['Tiago Almeida','Anderson Macedo','Paulo Serrão','Ismael Santos','Stianeth João','Ligia Sequeira','Diamantina Almeida','Daniel Barros','Jonathan Cunha','Elisabete Raimundo','Carolina Patrão','Agostinho Pereira'];
 const $=id=>document.getElementById(id);
-const enc=new TextEncoder(), dec=new TextDecoder('utf-8',{fatal:true});
-let invitations=[], current=null, prepared=new Set(), lockedInvite=false;
-const prefix='EMR6.';
-const aad=enc.encode('X-MAS SANTA EMR | 2026 | invitation v6');
-
-function b64(arr){return btoa(String.fromCharCode(...arr)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
-function unb64(str){
-  if(!/^[A-Za-z0-9_-]+$/.test(str)) throw Error('Código inválido.');
-  return Uint8Array.from(atob(str.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-str.length%4)%4)), c=>c.charCodeAt(0));
-}
+let invitations=[], current=null, prepared=new Set(), lockedInvite=false, adminCode='';
+const API='https://yjwjttkvondnwusdkqyo.supabase.co/functions/v1/xmas-santa-emr';
+const API_KEY='sb_publishable_uVnvgJRV7afbX5cjMylJnA_GqBAvbZ4';
+const publicBase=()=> 'https://tiago-filipe-web.github.io/xmas-santa-emr/?v=8';
 function randomInt(n){let a=new Uint32Array(1), limit=Math.floor(4294967296/n)*n; do{crypto.getRandomValues(a)}while(a[0]>=limit); return a[0]%n;}
-function drawNames(){
-  let a;
-  do{
-    a=people.slice();
-    for(let i=a.length-1;i>0;i--){let j=randomInt(i+1); [a[i],a[j]]=[a[j],a[i]];}
-  }while(a.some((x,i)=>x===people[i]));
-  return a;
-}
-function ensureCrypto(){
-  if(!globalThis.crypto?.subtle) throw Error('Abre o HTML num navegador moderno através de HTTPS ou como ficheiro local compatível.');
-}
-async function makeToken(name,target){
-  let key=crypto.getRandomValues(new Uint8Array(32));
-  let iv=crypto.getRandomValues(new Uint8Array(12));
-  let k=await crypto.subtle.importKey('raw',key,'AES-GCM',false,['encrypt']);
-  let data=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:aad},k,enc.encode(JSON.stringify({name,target})));
-  return prefix+[b64(key),b64(iv),b64(new Uint8Array(data))].join('.');
+async function request(action,fields={}){
+  const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json',apikey:API_KEY},body:JSON.stringify({action,...fields}),cache:'no-store',referrerPolicy:'no-referrer'});
+  let data;try{data=await res.json();}catch{throw Error('Serviço temporariamente indisponível.');}
+  if(!res.ok)throw Error(data.error||'Não foi possível estabelecer ligação à base de dados.');
+  return data;
 }
 function extractToken(value){
   let t=value.trim();
-  if(t.includes('#')) t=t.slice(t.indexOf('#')+1);
-  if(t.startsWith('convite=')) t=decodeURIComponent(t.slice(8));
-  if(/^EMR[12345]\./.test(t)) throw Error('Este convite pertence a um sorteio anterior. Solicita um novo convite.');
-  if(t.length>2000||!t.startsWith(prefix)) throw Error('Convite inválido. Cola o código completo que recebeste.');
+  if(t.includes('#'))t=t.slice(t.indexOf('#')+1);
+  if(t.startsWith('convite='))t=decodeURIComponent(t.slice(8));
+  if(/^EMR[123456]\./.test(t))throw Error('Este convite pertence a um sorteio anterior. Solicita o novo convite.');
+  if(!/^EMR7\.[0-9a-f]{64}$/.test(t))throw Error('Convite inválido. Cola o código completo que recebeste.');
   return t;
 }
 async function decryptToken(value){
-  ensureCrypto();
-  let t=extractToken(value);
-  let [version,key,iv,data,...rest]=t.split('.');
-  if(version!=='EMR6'||rest.length||!data) throw Error('Convite inválido.');
-  let kb=unb64(key), ib=unb64(iv), db=unb64(data);
-  if(kb.length!==32||ib.length!==12||db.length<16) throw Error('Convite inválido.');
-  let k=await crypto.subtle.importKey('raw',kb,'AES-GCM',false,['decrypt']);
-  let plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:ib,additionalData:aad},k,db);
-  let obj=JSON.parse(dec.decode(plain));
-  if(!people.includes(obj.name)||!people.includes(obj.target)||obj.name===obj.target) throw Error('Convite inválido.');
-  return obj;
+  const data=await request('reveal',{token:extractToken(value)});
+  if(!people.includes(data.name)||!people.includes(data.target)||data.name===data.target)throw Error('Convite inválido.');
+  return data;
 }
 function status(id,msg='',error=false){let el=$(id); el.textContent=msg; el.classList.toggle('error',!!error);}
 function show(mode){
@@ -544,14 +521,6 @@ async function loadInvite(value){
     current=null;
     status('player-status', e?.message || 'Não foi possível abrir o convite. Confirma o código.', true);
   }finally{$('open').disabled=false;}
-}
-function publicBase(){
-  let v=$('site').value.trim();
-  if(!v) return '';
-  let u=new URL(v);
-  if(u.protocol!=='https:' && !(u.protocol==='http:' && ['localhost','127.0.0.1'].includes(u.hostname))) throw Error('Usa um endereço HTTPS válido para o ficheiro publicado.');
-  u.hash='';
-  return u.href;
 }
 function message(inv){
   return '🎄🎁 X-MAS SANTA EMR 🎁🎄\n\nOlá, '+inv.name+'! Este é o teu convite privado para o amigo secreto.\n\n📅 Troca de prendas: 10 de dezembro de 2026\n🎁 Valor da prenda: 10 €\n\n'+(inv.url?'Abre o teu link individual:\n'+inv.url:'Abre o ficheiro xmas-santa-emr.html, escolhe “O meu amigo secreto” e cola este código:\n'+inv.token)+'\n\nNão partilhes este convite com mais ninguém. Boas festas! 🎅';
@@ -703,44 +672,33 @@ let revealRun=0;
 async function animateDraw(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;$('draw-stage').hidden=false;let items=[...$('names').children];for(let i=0;i<24;i++){let j=randomInt(people.length);$('draw-name').textContent=people[j];items.forEach((el,k)=>el.classList.toggle('draw-active',j===k));$('draw-progress').style.width=((i+1)/24*100)+'%';await delay(60+i*7);}items.forEach(el=>el.classList.remove('draw-active'));$('draw-name').textContent=people.length+' convites prontos!';await delay(300);}
 $('tab-organizer').addEventListener('click',()=>show('organizer'));
 $('tab-player').addEventListener('click',()=>show('player'));
-$('draw').addEventListener('click', async()=>{
-  if(invitations.length) return;
-  $('draw').disabled=true;
-  startMusic();
-  status('draw-status','A criar os convites individuais…');
+function restoreDraw(data){
+  if(!data.created){$('admin-access').hidden=true;$('setup').hidden=false;$('distribution').hidden=true;return;}
+  if(!Array.isArray(data.invites)||data.invites.length!==people.length||new Set(data.invites.map(x=>x.name)).size!==people.length||data.invites.some(x=>!people.includes(x.name)||!/^EMR7\.[0-9a-f]{64}$/.test(x.token)))throw Error('Os convites guardados não correspondem à lista de participantes.');
+  invitations=data.invites.map(x=>({name:x.name,token:x.token,url:publicBase()+'#convite='+x.token}));
+  prepared.clear();renderInvites();
+  $('admin-access').hidden=true;$('setup').hidden=true;$('distribution').hidden=false;
+}
+async function openAdmin(){
+  if($('admin-open').disabled)return;
+  const code=$('admin-code').value.trim().toLowerCase();
+  if(!/^[0-9a-f]{64}$/.test(code)){status('admin-status','Introduz o código privado completo.',true);return;}
+  $('admin-open').disabled=true;status('admin-status','A recuperar o sorteio…');
+  try{const data=await request('status',{code});adminCode=code;restoreDraw(data);$('admin-code').value='';status('admin-status','');}
+  catch(e){adminCode='';status('admin-status',e.message||'Não foi possível aceder ao sorteio.',true);}
+  finally{$('admin-open').disabled=false;}
+}
+$('admin-open').addEventListener('click',openAdmin);
+$('admin-code').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();openAdmin();}});
+$('draw').addEventListener('click',async()=>{
+  if(invitations.length||!adminCode||$('draw').disabled)return;
+  $('draw').disabled=true;startMusic();status('draw-status','A guardar o sorteio na base de dados…');
   try{
-    ensureCrypto();
-    let base=publicBase();
-    let targets=drawNames();
-    invitations=await Promise.all(people.map(async(name,i)=>{
-      let token=await makeToken(name,targets[i]);
-      return {name,token,url:base?base+'#convite='+token:''};
-    }));
-    targets.fill('');
-    prepared.clear();
-    await animateDraw();
-    renderInvites();
-    $('draw-stage').hidden=true;
-    $('setup').hidden=true;
-    $('distribution').hidden=false;
-    burstConfetti();
-    status('draw-status','');
-  }catch(e){
-    invitations=[];
-    status('draw-status', e?.message || 'Não foi possível realizar o sorteio.', true);
-  }finally{$('draw').disabled=false;$('draw-stage').hidden=true;$('draw-progress').style.width='0%';[...$('names').children].forEach(el=>el.classList.remove('draw-active'));}
-});
-$('reset').addEventListener('click',()=>{
-  if(!confirm('Queres limpar os convites deste ecrã e começar um novo sorteio? Os links anteriores continuam a funcionar. Não faças isto se já partilhaste convites.')) return;
-  invitations=[];
-  prepared.clear();
-  $('invites').replaceChildren();
-  $('distribution').hidden=true;
-  $('setup').hidden=false;
-  $('progress').style.width='0%';
-  $('count').textContent='';
-  status('invite-status','');
-  status('draw-status','');
+    const data=await request('draw',{code:adminCode});
+    if(!data.created)throw Error('Sorteio ainda não guardado.');
+    await animateDraw();restoreDraw(data);burstConfetti();status('draw-status','');
+  }catch(e){status('draw-status',(e.message||'Falha na ligação.')+' Se voltares a tentar, será recuperado o mesmo sorteio, caso já tenha sido guardado.',true);}
+  finally{$('draw').disabled=false;$('draw-stage').hidden=true;$('draw-progress').style.width='0%';[...$('names').children].forEach(el=>el.classList.remove('draw-active'));}
 });
 $('open').addEventListener('click',()=>{startMusic();loadInvite($('code').value);});
 $('reveal').addEventListener('click',async()=>{
@@ -776,7 +734,6 @@ populateNames();
 $('participant-count').textContent=people.length+' participantes';
 createSnow();
 startMusic();
-if(location.protocol==='https:'||['localhost','127.0.0.1'].includes(location.hostname)) $('site').value=location.href.split('#')[0];
 if(location.hash.startsWith('#convite=')){
   lockedInvite=true;
   $('tabs').hidden=true;
