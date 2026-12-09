@@ -460,8 +460,8 @@ const people=['Tiago Almeida','Anderson Macedo','Paulo Serrão','Ismael Santos',
 const $=id=>document.getElementById(id);
 const enc=new TextEncoder(), dec=new TextDecoder('utf-8',{fatal:true});
 let invitations=[], current=null, prepared=new Set(), lockedInvite=false;
-const prefix='EMR4.';
-const aad=enc.encode('X-MAS SANTA EMR | 2026 | invitation v4');
+const prefix='EMR5.';
+const aad=enc.encode('X-MAS SANTA EMR | 2026 | invitation v5');
 
 function b64(arr){return btoa(String.fromCharCode(...arr)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function unb64(str){
@@ -491,7 +491,7 @@ function extractToken(value){
   let t=value.trim();
   if(t.includes('#')) t=t.slice(t.indexOf('#')+1);
   if(t.startsWith('convite=')) t=decodeURIComponent(t.slice(8));
-  if(/^EMR[123]\./.test(t)) throw Error('Este convite pertence a um sorteio anterior. Solicita um novo convite.');
+  if(/^EMR[1234]\./.test(t)) throw Error('Este convite pertence a um sorteio anterior. Solicita um novo convite.');
   if(t.length>2000||!t.startsWith(prefix)) throw Error('Convite inválido. Cola o código completo que recebeste.');
   return t;
 }
@@ -499,7 +499,7 @@ async function decryptToken(value){
   ensureCrypto();
   let t=extractToken(value);
   let [version,key,iv,data,...rest]=t.split('.');
-  if(version!=='EMR4'||rest.length||!data) throw Error('Convite inválido.');
+  if(version!=='EMR5'||rest.length||!data) throw Error('Convite inválido.');
   let kb=unb64(key), ib=unb64(iv), db=unb64(data);
   if(kb.length!==32||ib.length!==12||db.length<16) throw Error('Convite inválido.');
   let k=await crypto.subtle.importKey('raw',kb,'AES-GCM',false,['decrypt']);
@@ -763,7 +763,7 @@ if(location.hash.startsWith('#convite=')){
   $('tabs').hidden=true;
   loadInvite(location.hash);
 }else{
-  show('player');
+  show(location.hash==='#organizar'?'organizer':'player');
 }
 </script>
 </body>
