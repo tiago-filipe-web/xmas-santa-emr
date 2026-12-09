@@ -312,9 +312,8 @@ button::after{
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 
-.music-control{display:flex;justify-content:center;margin:0 auto 15px}
-.music-control button{min-height:44px;font-size:13px;border:1px solid #f2d08e55;background:#17382f;color:var(--gold);border-radius:999px}
-.music-control button[aria-pressed="true"]{background:#315c45;color:#fff4d5}
+
+
 .draw-stage{position:relative;text-align:center;padding:20px 10px 12px;border:1px solid #f2d08e48;background:radial-gradient(ellipse at 50% 30%,#3b5f4088,#112c25);border-radius:20px;margin-top:16px;overflow:hidden}
 .draw-stage .roulette-gift{font-size:48px;display:inline-block;animation:drawBounce .65s ease-in-out infinite}
 .draw-stage .roulette-label{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin:7px 0}
@@ -367,7 +366,7 @@ button:disabled{opacity:.55;cursor:default;transform:none}
     </div>
   </header>
 
-  <div class="music-control"><button id="music-toggle" type="button" aria-pressed="false" aria-label="Ligar ou desligar música de Natal">🎵 Ligar música de Natal</button></div>
+  
   <div id="tabs" class="tabs" role="tablist" aria-label="Modo de acesso">
     <button id="tab-organizer" role="tab" aria-selected="false" aria-controls="organizer">Organizar sorteio</button>
     <button id="tab-player" role="tab" aria-selected="true" aria-controls="player">O meu amigo secreto</button>
@@ -674,13 +673,31 @@ function burstConfetti(){
 
 // Instrumental original em sintetizador: melodia tradicional Jingle Bells (1857, domínio público).
 const melody=[[64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,.5],[64,4],[65,1],[65,1],[65,1.5],[65,.5],[65,1],[64,1],[64,1],[64,.5],[64,.5],[64,1],[62,1],[62,1],[64,1],[62,2],[67,2],[64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,.5],[64,4],[65,1],[65,1],[65,1.5],[65,.5],[65,1],[64,1],[64,1],[64,.5],[64,.5],[67,1],[67,1],[65,1],[62,1],[60,4],[0,2]];
-let audio=null,musicGain=null,musicTimer=null,musicIndex=0,musicNext=0,musicWanted=true,musicOn=false,audioEpoch=0;
-function musicUi(){const b=$('music-toggle');b.setAttribute('aria-pressed',String(musicOn));b.textContent=musicOn?'🔊 Música de Natal · desligar':'🎵 Ligar música de Natal';}
+let audio=null,musicGain=null,musicTimer=null,musicIndex=0,musicNext=0,musicOn=false,audioEpoch=0,musicPending=null;
 function bell(midi,t,duration){if(!midi||!audio||!musicGain)return;const hz=440*Math.pow(2,(midi-69)/12);for(const [ratio,amp,decay] of [[1,.13,.8],[2,.035,.43],[3,.013,.26]]){let o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=hz*ratio;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(amp,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(.09,Math.min(duration+.14,decay)));o.connect(g);g.connect(musicGain);o.start(t);o.stop(t+Math.max(.1,Math.min(duration+.16,decay+.02)));o.onended=()=>{o.disconnect();g.disconnect();};}}
 function scheduleMusic(){if(!musicOn||!audio||audio.state!=='running')return;while(musicNext<audio.currentTime+.18){let [note,beats]=melody[musicIndex];let length=beats*.28;bell(note,musicNext,length);musicNext+=length;musicIndex=(musicIndex+1)%melody.length;}}
-async function startMusic(){if(!musicWanted||document.hidden||musicOn)return;const epoch=++audioEpoch;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)throw Error('Áudio indisponível');if(!audio){audio=new A();musicGain=audio.createGain();musicGain.gain.value=.36;musicGain.connect(audio.destination);}await audio.resume();if(epoch!==audioEpoch||!musicWanted||document.hidden)return;musicOn=true;musicNext=audio.currentTime+.05;clearInterval(musicTimer);scheduleMusic();musicTimer=setInterval(scheduleMusic,80);musicUi();}catch{musicOn=false;musicUi();}}
-function stopMusic(){audioEpoch++;musicOn=false;clearInterval(musicTimer);musicTimer=null;if(audio&&audio.state==='running')audio.suspend().catch(()=>{});musicUi();}
-$('music-toggle').addEventListener('click',()=>{if(musicOn){musicWanted=false;stopMusic();}else{musicWanted=true;startMusic();}});
+function startMusic(){
+  if(document.hidden||musicOn)return;
+  try{
+    const A=window.AudioContext||window.webkitAudioContext;
+    if(!A)return;
+    if(!audio){audio=new A();musicGain=audio.createGain();musicGain.gain.value=.36;musicGain.connect(audio.destination);}
+    const epoch=audioEpoch;
+    // Attempt on page load and again during trusted interactions (including iOS).
+    const p=audio.resume();
+    musicPending=p;
+    p.then(()=>{
+      if(epoch!==audioEpoch||document.hidden||musicOn||audio.state!=='running')return;
+      musicOn=true;musicNext=audio.currentTime+.05;clearInterval(musicTimer);scheduleMusic();musicTimer=setInterval(scheduleMusic,80);
+    }).catch(()=>{}).finally(()=>{if(musicPending===p)musicPending=null;});
+  }catch{}
+}
+function stopMusic(){audioEpoch++;musicOn=false;clearInterval(musicTimer);musicTimer=null;musicPending=null;if(audio&&audio.state==='running')audio.suspend().catch(()=>{});}
+document.addEventListener('pointerdown',startMusic,{capture:true,passive:true});
+document.addEventListener('touchend',startMusic,{capture:true,passive:true});
+document.addEventListener('click',startMusic,{capture:true,passive:true});
+document.addEventListener('keydown',startMusic,{capture:true});
+window.addEventListener('pageshow',startMusic);
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 let revealRun=0;
 async function animateDraw(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;$('draw-stage').hidden=false;let items=[...$('names').children];for(let i=0;i<24;i++){let j=randomInt(people.length);$('draw-name').textContent=people[j];items.forEach((el,k)=>el.classList.toggle('draw-active',j===k));$('draw-progress').style.width=((i+1)/24*100)+'%';await delay(60+i*7);}items.forEach(el=>el.classList.remove('draw-active'));$('draw-name').textContent='11 convites prontos!';await delay(300);}
@@ -752,11 +769,12 @@ $('reveal').addEventListener('click',async()=>{
   burstConfetti();
 });
 $('hide').addEventListener('click', hideResult);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(current)hideResult();stopMusic();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(current)hideResult();stopMusic();}else{startMusic();}});
 window.addEventListener('resize', createSnow, {passive:true});
 
 populateNames();
 createSnow();
+startMusic();
 if(location.protocol==='https:'||['localhost','127.0.0.1'].includes(location.hostname)) $('site').value=location.href.split('#')[0];
 if(location.hash.startsWith('#convite=')){
   lockedInvite=true;
